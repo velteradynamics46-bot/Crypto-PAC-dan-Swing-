@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veltera Scalp Tools Crypto — Scalping dan Swing di Crypto (MT5)</title>
+<meta name="description" content="Veltera Scalp Tools Crypto: satu sistem untuk scalping M15 dan swing H4 di crypto. Zona DBD/RBR, FDA Base, dan EA dengan skala ATR — berlaku untuk BTC, ETH, SOL, XRP, dan lainnya tanpa ganti setelan.">
+<meta name="theme-color" content="#06080d">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://veltera-crypto.vercel.app/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2300e5a8'/%3E%3Cpath d='M5 16l4-5 3 3 4-6 3 4' fill='none' stroke='%2304130f' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+<meta property="og:site_name" content="Veltera Scalp Tools Crypto">
+<meta property="og:locale" content="id_ID">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://veltera-crypto.vercel.app/">
+<meta property="og:title" content="Veltera Scalp Tools Crypto — Scalping dan Swing di Crypto">
+<meta property="og:description" content="Zona entry, konfluensi FDA, dan EA dengan skala ATR. Satu preset untuk BTC, ETH, SOL, XRP, DOGE, LTC, BNB, dan ADA.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Veltera Scalp Tools Crypto — Scalping dan Swing di Crypto">
+<meta name="twitter:description" content="Satu sistem, dua ritme: scalping M15 dan swing H4 di crypto, dengan area yang dihitung dari ATR.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Veltera Scalp Tools Crypto",
+  "description": "Paket EA dan indikator MetaTrader 5 untuk scalping M15 dan swing H4 pada pasangan crypto USD. Skala pip berbasis ATR sehingga satu preset berlaku untuk banyak simbol.",
+  "brand": { "@type": "Brand", "name": "Veltera Scalp Tools" },
+  "category": "Trading Tools",
+  "offers": [
+    { "@type": "Offer", "name": "Crypto Starter",  "price": "999000",  "priceCurrency": "IDR", "priceValidUntil": "2026-12-31", "availability": "https://schema.org/InStock" },
+    { "@type": "Offer", "name": "Crypto Pro",      "price": "1399000", "priceCurrency": "IDR", "priceValidUntil": "2026-12-31", "availability": "https://schema.org/InStock" },
+    { "@type": "Offer", "name": "Crypto Lifetime", "price": "3000000", "priceCurrency": "IDR", "priceValidUntil": "2026-12-31", "availability": "https://schema.org/InStock" }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#06080d;
+    --bg-2:#090d14;
+    --card:#0d131d;
+    --card-2:#101826;
+    --line:rgba(255,255,255,.08);
+    --line-strong:rgba(255,255,255,.14);
+    --text:#eef2f8;
+    --muted:#98a2b3;
+    --mint:#00e5a8;
+    --mint-soft:rgba(0,229,168,.12);
+    --gold:#f5c451;
+    --gold-soft:rgba(245,196,81,.12);
+    --red:#ff6b81;
+    --container:1160px;
+    --radius:18px;
+    --shadow:0 30px 70px -30px rgba(0,0,0,.85);
+  }
+
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth;scroll-padding-top:92px}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  h1,h2,h3,h4,.logo,.price,.num{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer}
+  img,svg{display:block;max-width:100%}
+  ::selection{background:rgba(0,229,168,.28)}
+  .container{width:min(100% - 40px,var(--container));margin-inline:auto}
+  .mono{font-family:Consolas,"Courier New",monospace;font-size:.92em}
+
+  /* ---------- Tombol ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:12px;
+       padding:13px 22px;font-weight:600;font-size:14.5px;border:1px solid transparent;
+       transition:.2s;white-space:nowrap}
+  .btn svg{width:17px;height:17px;flex:none}
+  .btn-primary{background:linear-gradient(135deg,#00e5a8,#00b98a);color:#03130f;
+       box-shadow:0 10px 30px -10px rgba(0,229,168,.65)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(0,229,168,.75)}
+  .btn-gold{background:linear-gradient(135deg,#f5c451,#e0a92c);color:#1a1204;
+       box-shadow:0 10px 30px -10px rgba(245,196,81,.55)}
+  .btn-gold:hover{transform:translateY(-2px)}
+  .btn-ghost{background:rgba(255,255,255,.03);border-color:var(--line-strong);color:var(--text)}
+  .btn-ghost:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.24)}
+  .btn-block{width:100%}
+
+  /* ---------- Bar brand paling atas ---------- */
+  .topbar{
+    background:linear-gradient(90deg,#072a24,#07222f 55%,#101b2e);
+    border-bottom:1px solid rgba(0,229,168,.18);
+    color:#c6f4e7;font-size:12.5px;text-align:center;padding:8px 18px;
+  }
+  .topbar b{color:#fff;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:11.5px}
+  .topbar .sep{opacity:.4;margin:0 9px}
+  .topbar .clock{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:6px;
+    background:rgba(0,229,168,.14);color:var(--mint);font-variant-numeric:tabular-nums;font-weight:700;font-size:12px}
+
+  /* ---------- Navbar ---------- */
+  .nav{position:sticky;top:0;z-index:60;background:rgba(6,8,13,.72);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid transparent;transition:border-color .2s,background .2s}
+  .nav.scrolled{border-bottom-color:var(--line);background:rgba(6,8,13,.93)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:22px;height:74px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:700;font-size:17px;white-space:nowrap}
+  .logo-mark{width:37px;height:37px;border-radius:11px;flex:none;
+    background:linear-gradient(135deg,#00e5a8,#0a8f74);display:grid;place-items:center;
+    color:#04120e;box-shadow:0 6px 18px -6px rgba(0,229,168,.6)}
+  .logo-mark svg{width:20px;height:20px}
+  .logo small{display:block;font-family:Inter,sans-serif;font-size:9px;font-weight:700;
+    letter-spacing:.15em;color:var(--muted);text-transform:uppercase;line-height:1.2}
+  .logo .crypto-tag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:5px;
+    background:var(--gold-soft);color:var(--gold);font-size:8.5px;letter-spacing:.1em;vertical-align:2px}
+  .nav-links{display:flex;align-items:center;gap:24px;font-size:14px;color:#b7c1d0}
+  .nav-links a{transition:color .15s}
+  .nav-links a:hover{color:#fff}
+  .nav-cta{display:flex;align-items:center;gap:10px}
+  .nav .btn{padding:10px 18px;font-size:13.5px}
+  .nav-burger{display:none;width:40px;height:40px;flex:none;border-radius:11px;
+    background:rgba(255,255,255,.04);border:1px solid var(--line-strong);color:var(--text)}
+  .nav-burger svg{width:20px;height:20px;margin:auto}
+  .nav-burger .x{display:none}
+  .nav.open .nav-burger .burger{display:none}
+  .nav.open .nav-burger .x{display:block}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;padding:66px 0 30px;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:-20% -10% auto;height:760px;pointer-events:none;
+    background:
+      radial-gradient(620px 380px at 80% 18%, rgba(0,229,168,.13), transparent 65%),
+      radial-gradient(700px 420px at 14% 0%, rgba(245,196,81,.09), transparent 65%),
+      radial-gradient(520px 320px at 55% 60%, rgba(59,130,246,.07), transparent 70%)}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.06fr .94fr;gap:46px;align-items:center}
+
+  .kicker{display:inline-flex;align-items:center;gap:9px;font-size:10.5px;font-weight:800;
+    letter-spacing:.2em;text-transform:uppercase;color:var(--mint);
+    background:rgba(0,229,168,.07);border:1px solid rgba(0,229,168,.22);
+    padding:6px 12px;border-radius:999px;margin-bottom:20px}
+  .kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--mint);
+    box-shadow:0 0 0 3px rgba(0,229,168,.18)}
+
+  h1{font-size:clamp(34px,4.6vw,58px);line-height:1.06;margin:0 0 20px;font-weight:700}
+  h1 .grad{background:linear-gradient(100deg,#00e5a8 10%,#f5c451 90%);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{font-size:16.5px;color:#c3cddd;max-width:560px;margin:0 0 26px}
+  .hero p.lead b{color:#fff}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#b8c3d3;
+    background:rgba(255,255,255,.035);border:1px solid var(--line);padding:6px 11px;border-radius:9px}
+  .chip b{color:#fff;font-weight:600}
+
+  /* kartu chart */
+  .hero-visual{position:relative}
+  .chart-card{background:linear-gradient(180deg,#0c1420,#0a111b);border:1px solid var(--line-strong);
+    border-radius:20px;padding:14px 14px 10px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .chart-card::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(420px 200px at 90% 0%, rgba(0,229,168,.10), transparent 70%)}
+  .chart-head{display:flex;align-items:center;gap:8px;padding:2px 4px 10px;position:relative;z-index:1}
+  .chart-head .sym{font-family:"Space Grotesk";font-weight:700;font-size:14px;letter-spacing:.02em}
+  .chart-head .tf{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--muted);
+    border:1px solid var(--line);border-radius:5px;padding:2px 6px}
+  .chart-head .mode{margin-left:auto;font-size:10px;font-weight:700;color:var(--mint);
+    background:var(--mint-soft);border-radius:6px;padding:3px 8px;letter-spacing:.05em}
+  .chart-card svg{width:100%;height:auto;position:relative;z-index:1}
+  .chart-foot{display:flex;justify-content:space-between;gap:10px;padding:8px 6px 2px;
+    font-size:10.5px;color:var(--muted);border-top:1px solid var(--line);margin-top:4px;position:relative;z-index:1}
+  .chart-foot b{color:#dfe7f2;font-weight:600}
+  .float-badge{position:absolute;left:-16px;bottom:-18px;background:#0c1420;
+    border:1px solid rgba(0,229,168,.35);border-radius:12px;padding:9px 14px;
+    box-shadow:0 18px 40px -18px #000;transform:rotate(-1.5deg)}
+  .float-badge span{display:block;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .float-badge b{font-family:"Space Grotesk";font-size:15px;color:var(--mint)}
+
+  /* ---------- Ticker simbol ---------- */
+  .symbols{border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:rgba(9,13,20,.6);margin-top:34px}
+  .symbols-in{display:flex;align-items:center;gap:20px;padding:14px 0;overflow-x:auto;scrollbar-width:none}
+  .symbols-in::-webkit-scrollbar{display:none}
+  .symbols .lbl{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    white-space:nowrap;font-weight:700}
+  .sym-list{display:flex;gap:22px;align-items:center;white-space:nowrap}
+  .sym-list span{font-family:"Space Grotesk";font-size:13px;font-weight:600;color:#c9d3e1;opacity:.85}
+  .sym-list span i{font-style:normal;color:#6b7686;font-size:10px;margin-left:4px}
+
+  /* ---------- Section dasar ---------- */
+  section{position:relative}
+  .sec{padding:82px 0}
+  .sec-head{max-width:700px;margin-bottom:38px}
+  .sec-head.center{margin-inline:auto;text-align:center}
+  .sec-kicker{font-size:10.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--mint);margin-bottom:12px}
+  .sec-kicker.gold{color:var(--gold)}
+  h2{font-size:clamp(26px,3.1vw,38px);line-height:1.14;margin:0 0 14px}
+  .sec-head p{color:var(--muted);font-size:15px;margin:0;max-width:620px}
+  .sec-head.center p{margin-inline:auto}
+
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+
+  .card{background:linear-gradient(180deg,var(--card),#0b1119);border:1px solid var(--line);
+    border-radius:var(--radius);padding:24px;transition:border-color .2s,transform .2s}
+  .card:hover{border-color:var(--line-strong)}
+  .card h3{font-size:16.5px;margin:0 0 8px}
+  .card p{color:var(--muted);font-size:14px;margin:0}
+  .card p + p{margin-top:9px}
+  .card .ci{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;margin-bottom:14px;
+    background:var(--mint-soft);color:var(--mint)}
+  .card .ci svg{width:19px;height:19px}
+  .card.red .ci{background:rgba(255,107,129,.12);color:var(--red)}
+  .card.gold .ci{background:var(--gold-soft);color:var(--gold)}
+  .card .big{font-family:"Space Grotesk";font-size:26px;font-weight:700;color:#fff;line-height:1.1;
+    margin:2px 0 6px;display:block}
+  .card .big.red{color:var(--red)}
+  .card .big.gold{color:var(--gold)}
+
+  /* ---------- Dua ritme ---------- */
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .mode{position:relative;border-radius:22px;padding:30px 28px;border:1px solid var(--line);
+    background:linear-gradient(180deg,var(--card),#0a1018);overflow:hidden}
+  .mode::before{content:"";position:absolute;inset:0 0 auto;height:3px}
+  .mode.scalp::before{background:linear-gradient(90deg,#00e5a8,#00b98a)}
+  .mode.swing::before{background:linear-gradient(90deg,#f5c451,#e0a92c)}
+  .mode::after{content:"";position:absolute;width:260px;height:260px;right:-90px;bottom:-120px;
+    border-radius:50%;pointer-events:none}
+  .mode.scalp::after{background:radial-gradient(circle,rgba(0,229,168,.14),transparent 70%)}
+  .mode.swing::after{background:radial-gradient(circle,rgba(245,196,81,.14),transparent 70%)}
+  .mode .m-tag{display:inline-flex;align-items:center;gap:7px;font-size:10px;font-weight:800;
+    letter-spacing:.16em;text-transform:uppercase;padding:5px 10px;border-radius:7px;margin-bottom:14px}
+  .mode.scalp .m-tag{background:var(--mint-soft);color:var(--mint)}
+  .mode.swing .m-tag{background:var(--gold-soft);color:var(--gold)}
+  .mode h3{font-size:23px;margin:0 0 8px}
+  .mode .m-sub{color:var(--muted);font-size:14px;margin:0 0 20px;max-width:420px}
+  .mode ul{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:10px}
+  .mode ul li{position:relative;padding-left:22px;font-size:13.8px;color:#cbd5e3}
+  .mode ul li::before{content:"";position:absolute;left:0;top:7px;width:7px;height:7px;border-radius:2px;
+    transform:rotate(45deg)}
+  .mode.scalp ul li::before{background:var(--mint)}
+  .mode.swing ul li::before{background:var(--gold)}
+  .mode ul li b{color:#fff;font-weight:600}
+  .mode .m-foot{display:flex;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+  .mode .m-foot div{flex:1;min-width:110px}
+  .mode .m-foot span{display:block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#6d7889}
+  .mode .m-foot b{font-family:"Space Grotesk";font-size:15px}
+
+  /* ---------- Tabel ---------- */
+  .tbl-wrap{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:rgba(255,255,255,.03);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--muted);font-weight:700}
+  tbody tr:last-child td{border-bottom:0}
+  td b{color:#fff;font-weight:600}
+  td.mint{color:var(--mint);font-weight:600}
+  td.gold{color:var(--gold);font-weight:600}
+
+  /* ---------- Paket ---------- */
+  .pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .pkg{background:linear-gradient(180deg,var(--card),#0a1018);border:1px solid var(--line);
+    border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px}
+  .pkg .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;
+    background:var(--mint-soft);color:var(--mint);font-family:"Space Grotesk";font-weight:700;font-size:14px}
+  .pkg.gold .ic{background:var(--gold-soft);color:var(--gold)}
+  .pkg h3{font-size:16px;margin:0}
+  .pkg .ver{font-family:Consolas,monospace;font-size:11px;color:#6d7889;margin-top:-6px}
+  .pkg p{margin:0;font-size:13.4px;color:var(--muted)}
+
+  /* ---------- Langkah ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:s}
+  .step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 22px 22px 22px}
+  .step .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;
+    background:var(--mint-soft);color:var(--mint);font-family:"Space Grotesk";font-weight:700;font-size:13px;margin-bottom:12px}
+  .step h3{font-size:15.5px;margin:0 0 6px}
+  .step p{margin:0;font-size:13.4px;color:var(--muted)}
+  .step .cmd{display:inline-block;margin-top:10px;font-family:Consolas,monospace;font-size:11.5px;
+    background:rgba(0,229,168,.07);border:1px solid rgba(0,229,168,.18);color:#bff5e4;
+    padding:4px 8px;border-radius:6px}
+
+  /* ---------- Materi ---------- */
+  .materi-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .doc{display:flex;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+  .doc .thumb{flex:none;width:86px;height:112px;border-radius:9px;border:1px solid var(--line-strong);
+    background:linear-gradient(160deg,#122033,#0a111b);display:flex;flex-direction:column;
+    justify-content:space-between;padding:10px;position:relative;overflow:hidden}
+  .doc .thumb::before{content:"";position:absolute;inset:0 0 auto;height:3px;
+    background:linear-gradient(90deg,#00e5a8,#f5c451)}
+  .doc .thumb .t1{font-family:"Space Grotesk";font-size:7px;letter-spacing:.08em;color:var(--mint);font-weight:700}
+  .doc .thumb .t2{font-family:"Space Grotesk";font-size:11px;line-height:1.2;font-weight:700}
+  .doc .thumb .t3{font-size:7.5px;color:#6d7889}
+  .doc h3{font-size:15.5px;margin:0 0 6px}
+  .doc p{margin:0;font-size:13.2px;color:var(--muted)}
+  .doc .meta{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .doc .meta span{font-size:10.5px;color:#8b96a7;border:1px solid var(--line);border-radius:5px;padding:2px 7px}
+
+  /* ---------- Harga ---------- */
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+  .tier{position:relative;background:linear-gradient(180deg,var(--card),#0a1018);
+    border:1px solid var(--line);border-radius:20px;padding:26px 24px;display:flex;flex-direction:column}
+  .tier.pop{border-color:rgba(0,229,168,.45);
+    box-shadow:0 0 0 1px rgba(0,229,168,.12),0 30px 70px -40px rgba(0,229,168,.45);
+    background:linear-gradient(180deg,#0f1a24,#0a121a)}
+  .tier .pop-tag{position:absolute;top:-11px;left:50%;transform:translateX(-50%);
+    background:linear-gradient(135deg,#00e5a8,#00b98a);color:#04130f;font-size:9.5px;font-weight:800;
+    letter-spacing:.12em;text-transform:uppercase;padding:4px 11px;border-radius:6px;white-space:nowrap}
+  .tier h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 4px;font-weight:800}
+  .tier .t-sub{font-size:13px;color:#8b96a7;margin:0 0 16px}
+  .tier .price{font-size:38px;font-weight:700;line-height:1;letter-spacing:-.03em}
+  .tier .price small{font-size:14px;color:var(--muted);font-weight:600;letter-spacing:0}
+  .tier .was{display:flex;align-items:center;gap:8px;margin:8px 0 18px;font-size:12.5px;color:#6d7889}
+  .tier .was s{text-decoration:line-through}
+  .tier .was em{font-style:normal;background:rgba(245,196,81,.14);color:var(--gold);
+    font-weight:700;font-size:10.5px;padding:2px 7px;border-radius:5px}
+  .tier ul{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:9px}
+  .tier ul li{position:relative;padding-left:23px;font-size:13.4px;color:#c6d0df}
+  .tier ul li::before{content:"";position:absolute;left:0;top:4px;width:14px;height:14px;border-radius:4px;
+    background:var(--mint-soft)}
+  .tier ul li::after{content:"";position:absolute;left:4.2px;top:8px;width:6px;height:3px;
+    border-left:1.6px solid var(--mint);border-bottom:1.6px solid var(--mint);transform:rotate(-45deg)}
+  .tier ul li.off{color:#6a7484}
+  .tier ul li.off::before{background:rgba(255,255,255,.04)}
+  .tier ul li.off::after{border-color:#4a5361}
+  .tier .btn{margin-top:auto}
+  .pay-note{display:flex;gap:10px;align-items:flex-start;justify-content:center;margin-top:24px;
+    font-size:12.5px;color:var(--muted);text-align:center}
+  .pay-note svg{width:15px;height:15px;flex:none;margin-top:3px;color:var(--mint)}
+
+  /* ---------- FAQ ---------- */
+  .faq{display:grid;gap:10px;max-width:860px;margin-inline:auto}
+  details{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:0 20px;transition:border-color .2s}
+  details[open]{border-color:rgba(0,229,168,.3)}
+  summary{cursor:pointer;list-style:none;padding:16px 30px 16px 0;font-weight:600;font-size:14.8px;position:relative}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";position:absolute;right:0;top:14px;font-size:20px;color:var(--mint);
+    font-weight:400;line-height:1;transition:transform .2s}
+  details[open] summary::after{content:"–"}
+  details p{margin:0 0 18px;color:var(--muted);font-size:14px;max-width:95%}
+
+  /* ---------- CTA / form ---------- */
+  .cta-band{border-radius:24px;border:1px solid rgba(0,229,168,.22);overflow:hidden;
+    background:linear-gradient(140deg,#0a1a1e,#08131c 55%,#0c1a2a);padding:40px;position:relative}
+  .cta-band::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(520px 300px at 85% 10%,rgba(0,229,168,.13),transparent 70%),
+               radial-gradient(420px 260px at 8% 100%,rgba(245,196,81,.10),transparent 70%)}
+  .cta-grid{position:relative;display:grid;grid-template-columns:1fr .95fr;gap:38px;align-items:start}
+  .cta-band h2{font-size:clamp(24px,2.6vw,32px);margin:0 0 12px}
+  .cta-band p{color:#b9c4d4;font-size:14.6px;margin:0 0 20px;max-width:440px}
+  .cta-points{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+  .cta-points li{display:flex;gap:9px;font-size:13.6px;color:#c2ccda}
+  .cta-points svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--mint)}
+  .cta-mini{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    background:rgba(255,255,255,.02)}
+  .cta-mini div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:11px 15px;
+    border-bottom:1px solid var(--line);font-size:13px}
+  .cta-mini div:last-child{border-bottom:0}
+  .cta-mini b{color:#e7edf6;font-weight:600}
+  .cta-mini span{color:var(--muted)}
+  form{background:rgba(4,8,13,.55);border:1px solid var(--line-strong);border-radius:16px;padding:22px}
+  .fld{margin-bottom:12px}
+  .fld label{display:block;font-size:11px;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--muted);font-weight:700;margin-bottom:5px}
+  .fld input,.fld select,.fld textarea{width:100%;background:#080d14;border:1px solid var(--line-strong);
+    border-radius:9px;color:var(--text);padding:11px 12px;font:inherit;font-size:14px;outline:none;transition:border-color .2s}
+  .fld input:focus,.fld select:focus,.fld textarea:focus{border-color:rgba(0,229,168,.5)}
+  .fld textarea{resize:vertical;min-height:70px}
+  .fld .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .form-note{font-size:11.5px;color:#6d7889;margin-top:10px;text-align:center}
+
+  /* ---------- Footer ---------- */
+  footer{border-top:1px solid var(--line);background:#04070b;padding:46px 0 26px;margin-top:20px}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px}
+  .foot-brand p{color:var(--muted);font-size:13.4px;margin:12px 0 0;max-width:320px}
+  .foot-col h4{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8b95a5;
+    margin:0 0 12px;font-weight:700}
+  .foot-col a{display:block;font-size:13.4px;color:#b9c3d1;margin-bottom:8px;transition:color .15s}
+  .foot-col a:hover{color:var(--mint)}
+  .foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    border-top:1px solid var(--line);margin-top:34px;padding-top:18px;font-size:12px;color:#6d7889}
+  .risk{background:rgba(255,107,129,.05);border:1px solid rgba(255,107,129,.18);border-radius:12px;
+    padding:14px 16px;margin-top:28px;font-size:12.2px;color:#b6a6ad;text-align:left}
+  .risk b{color:#ffc2cb}
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- Mobile CTA ---------- */
+  .mobile-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:70;
+    background:rgba(6,10,16,.96);border-top:1px solid var(--line-strong);
+    padding:10px 14px;backdrop-filter:blur(14px)}
+  .mobile-bar .btn{width:100%}
+
+  /* ---------- Responsif ---------- */
+  @media (max-width:1000px){
+    .hero-grid{grid-template-columns:1fr;gap:34px}
+    .hero{padding-top:44px}
+    .hero-visual{max-width:620px;margin-inline:auto;width:100%}
+    .float-badge{right:4px}
+    .float-badge.second{left:4px}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .cta-grid{grid-template-columns:1fr;gap:26px}
+    .modes{grid-template-columns:1fr}
+  }
+  @media (max-width:900px){
+    .nav-links{position:fixed;inset:74px 0 auto;flex-direction:column;align-items:stretch;gap:0;
+      background:#080c12;border-bottom:1px solid var(--line);padding:8px 20px 18px;
+      transform:translateY(-12px);opacity:0;pointer-events:none;transition:.2s;max-height:calc(100vh - 74px);overflow:auto}
+    .nav.open .nav-links{transform:none;opacity:1;pointer-events:auto}
+    .nav-links a{padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+    .nav-burger{display:block}
+    .nav .nav-cta .btn{display:none}
+    .pkg-grid,.g3,.g4,.steps{grid-template-columns:1fr 1fr}
+    .price-grid{grid-template-columns:1fr;max-width:520px;margin-inline:auto}
+    .materi-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:680px){
+    html{scroll-padding-top:78px}
+    .container{width:min(100% - 28px,var(--container))}
+    h1{font-size:clamp(30px,8.4vw,40px)}
+    .sec{padding:56px 0}
+    .g2,.g3,.g4,.pkg-grid,.steps{grid-template-columns:1fr}
+    .tbl-wrap{overflow-x:auto}
+    table{min-width:560px}
+    .cta-band{padding:24px}
+    .foot-grid{grid-template-columns:1fr}
+    .mobile-bar{display:block}
+    body{padding-bottom:72px}
+    .topbar{font-size:11.5px}
+    .topbar .hide-sm{display:none}
+    .float-badge{display:none}
+    .doc{flex-direction:column}
+    .doc .thumb{width:100%;height:74px;flex-direction:row;align-items:center;gap:8px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Brand paling atas ===== -->
+<div class="topbar">
+  <b>Veltera Scalp Tools Crypto</b>
+  <span class="sep">•</span>
+  <span class="hide-sm">Promo berakhir 31 Desember 2026 —</span>
+  <span class="clock" id="clock">—</span>
+</div>
+
+<!-- ===== Navbar ===== -->
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#home" class="logo" aria-label="Veltera Scalp Tools Crypto">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 17l5-6 4 3 5-7 4 4"/>
+        </svg>
+      </span>
+      <span>Veltera Scalp Tools <small>Scalping &amp; Swing • Crypto MT5</small><span class="crypto-tag">CRYPTO</span></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+      <a href="#ritme">Dua Ritme</a>
+      <a href="#paket">Isi Paket</a>
+      <a href="#alur">Cara Pasang</a>
+      <a href="#materi">Materi</a>
+      <a href="#harga">Harga</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="nav-cta">
+      <a class="btn btn-primary" href="#harga">
+        Ambil Paket
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+      <button class="nav-burger" id="navBurger" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks">
+        <svg class="burger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+        <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="kicker"><span class="dot"></span>Veltera Scalp Tools Crypto</span>
+        <h1>Scalping dan <span class="grad">Swing</span> di Crypto</h1>
+        <p class="lead">
+          Satu sistem, dua ritme. <b>Scalping di M15</b> untuk pergerakan harian,
+          <b>swing di H4</b> untuk zona besar. Semua area dihitung dari ATR —
+          bukan angka tetap — jadi satu preset berlaku untuk BTC, ETH, SOL, dan koin lain
+          tanpa ganti setelan.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#harga">
+            Lihat Paket Crypto
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#ritme">Bedanya Scalping &amp; Swing</a>
+        </div>
+        <div class="chips">
+          <span class="chip"><b>3</b> alat: EA + 2 indikator</span>
+          <span class="chip"><b>8</b> simbol siap pakai</span>
+          <span class="chip"><b>M15</b> scalping · <b>H4</b> swing</span>
+          <span class="chip"><b>0,05</b> batas lot default</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="chart-card">
+          <div class="chart-head">
+            <span class="sym">BTCUSD</span>
+            <span class="tf">M15</span>
+            <span class="mode">ATR $2.000</span>
+          </div>
+
+          <svg viewBox="0 0 540 320" role="img" aria-label="Ilustrasi zona entry, TP, dan cut loss pada chart crypto">
+            <defs>
+              <linearGradient id="zoneFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#00e5a8" stop-opacity=".10"/>
+                <stop offset="1" stop-color="#00e5a8" stop-opacity=".02"/>
+              </linearGradient>
+              <linearGradient id="priceLine" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#5aa9ff"/>
+                <stop offset="1" stop-color="#00e5a8"/>
+              </linearGradient>
+            </defs>
+
+            <!-- grid -->
+            <g stroke="#ffffff" stroke-opacity=".05">
+              <line x1="0" y1="60" x2="400" y2="60"/>
+              <line x1="0" y1="120" x2="400" y2="120"/>
+              <line x1="0" y1="180" x2="400" y2="180"/>
+              <line x1="0" y1="240" x2="400" y2="240"/>
+            </g>
+
+            <!-- zona -->
+            <rect x="0" y="62" width="400" height="180" fill="url(#zoneFill)"/>
+
+            <!-- garis level -->
+            <line x1="0" y1="62"  x2="400" y2="62"  stroke="#f5c451" stroke-width="1.6" stroke-dasharray="7 5"/>
+            <line x1="0" y1="105" x2="400" y2="105" stroke="#ff6b81" stroke-width="1.3" stroke-dasharray="5 5"/>
+            <line x1="0" y1="152" x2="400" y2="152" stroke="#5aa9ff" stroke-width="1.3" stroke-dasharray="3 5"/>
+            <line x1="0" y1="200" x2="400" y2="200" stroke="#ff6b81" stroke-width="1.3" stroke-dasharray="5 5"/>
+            <line x1="0" y1="242" x2="400" y2="242" stroke="#f5c451" stroke-width="1.6" stroke-dasharray="7 5"/>
+
+            <!-- label kanan -->
+            <g font-family="Inter,sans-serif" font-size="9.5" font-weight="600">
+              <text x="408" y="65"  fill="#f5c451">CEILING</text>
+              <text x="408" y="108" fill="#ff6b81" opacity=".85">CUT LOSS SELL</text>
+              <text x="408" y="155" fill="#5aa9ff">TP / TENGAH</text>
+              <text x="408" y="203" fill="#ff6b81" opacity=".85">CUT LOSS BUY</text>
+              <text x="408" y="245" fill="#f5c451">FLOOR</text>
+            </g>
+
+            <!-- harga -->
+            <polyline points="0,222 22,214 44,220 66,206 88,212 110,198 132,204 154,190 176,196 198,182 220,188 242,174 264,168 286,156 308,150 330,142 352,148 374,132 396,124"
+              fill="none" stroke="url(#priceLine)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+
+            <!-- entry -->
+            <circle cx="308" cy="150" r="4.5" fill="#00e5a8"/>
+            <circle cx="308" cy="150" r="9" fill="#00e5a8" opacity=".16"/>
+            <text x="318" y="146" fill="#00e5a8" font-family="Inter,sans-serif" font-size="9.5" font-weight="700">ENTRY</text>
+
+            <!-- axis -->
+            <g font-family="Inter,sans-serif" font-size="8.5" fill="#5f6b7c">
+              <text x="0" y="272">09:00</text>
+              <text x="86" y="272">11:00</text>
+              <text x="172" y="272">13:00</text>
+              <text x="258" y="272">15:00</text>
+              <text x="344" y="272">17:00</text>
+            </g>
+            <line x1="0" y1="262" x2="400" y2="262" stroke="#ffffff" stroke-opacity=".07"/>
+          </svg>
+
+          <div class="chart-foot">
+            <span>Area total <b>20% ATR</b></span>
+            <span>Jarak entry <b>5% ATR</b></span>
+            <span>SL 1:1 <b>2% ATR</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ticker simbol -->
+    <div class="symbols">
+      <div class="container symbols-in">
+        <span class="lbl">8 simbol</span>
+        <div class="sym-list">
+          <span>BTCUSD</span><span>ETHUSD</span><span>SOLUSD</span><span>XRPUSD</span>
+          <span>DOGEUSD</span><span>LTCUSD</span><span>BNBUSD</span><span>ADAUSD</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Masalah ===== -->
+  <section class="sec">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">Kenapa perlu build khusus</div>
+        <h2>Setelan gold tidak bisa dipakai apa adanya</h2>
+        <p>Tiga hal ini yang membuat hasilnya kacau kalau angka gold dipindahkan ke crypto.
+           Bukan soal selera — soal skala harga yang berbeda jauh.</p>
+      </div>
+
+      <div class="grid g3">
+        <article class="card red reveal">
+          <div class="ci">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-6"/><path d="M22 20V8"/></svg>
+          </div>
+          <h3>1 pip jadi $0,10</h3>
+          <span class="big red">Area 60 pip = $6</span>
+          <p>Sistem lama memakai <b>1 pip = 10 point</b>. Di BTC yang 2 digit, 60 pip hanya
+             $6 — sementara Bitcoin bergerak ratusan dolar sehari.</p>
+        </article>
+
+        <article class="card red reveal">
+          <div class="ci">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l2-6 3 12 3-8 2 2h4"/></svg>
+          </div>
+          <h3>Spread lebih besar dari target</h3>
+          <span class="big red">$10–$30</span>
+          <p>Spread BTC bisa $10–30 per transaksi. Kalau target profit hanya $6,
+             biaya masuk lebih besar daripada hasilnya.</p>
+        </article>
+
+        <article class="card red reveal">
+          <div class="ci">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18"/><path d="M7 8h7a3 3 0 0 1 0 6H8a3 3 0 0 0 0 6h7"/></svg>
+          </div>
+          <h3>Lot membengkak</h3>
+          <span class="big red">0,62 BTC</span>
+          <p>Stop loss crypto sangat sempit dalam dolar, jadi rumus % risiko menghasilkan lot
+             yang margin-nya tidak muat: <b>$5.600</b> untuk satu posisi (1:10).</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Dua ritme ===== -->
+  <section class="sec" id="ritme" style="background:linear-gradient(180deg,transparent,#080c13 40%,#080c13 60%,transparent)">
+    <div class="container">
+      <div class="sec-head center">
+        <div class="sec-kicker">Satu sistem, dua ritme</div>
+        <h2>Dua ritme, satu zona yang sama</h2>
+        <p>Zona yang sama dipakai untuk dua gaya. Bedanya hanya timeframe, ukuran target,
+           dan seberapa lama posisi dibiarkan terbuka.</p>
+      </div>
+
+      <div class="modes">
+        <article class="mode scalp reveal">
+          <span class="m-tag">Ritme 1 · Scalping</span>
+          <h3>M15 · Intraday</h3>
+          <p class="m-sub">Dijalankan oleh EA. Satu siklus pendek: entry di ¼ lebar area,
+             TP di titik tengah, cut loss kalau candle menembus garis.</p>
+          <ul>
+            <li><b>Timeframe:</b> M15 (M5 dan M30 juga bisa)</li>
+            <li><b>Target:</b> 5% ATR dari harga entry</li>
+            <li><b>Durasi posisi:</b> menit sampai beberapa jam</li>
+            <li><b>Eksekusi:</b> otomatis oleh <b>SCALP_TOOLS v3 CRYPTO</b></li>
+            <li><b>Frekuensi:</b> lebih sering, target lebih kecil</li>
+          </ul>
+          <div class="m-foot">
+            <div><span>Stop loss</span><b>1 : 1</b></div>
+            <div><span>Layer</span><b>4 · 1,1,2,3</b></div>
+            <div><span>Batas lot</span><b>0,05</b></div>
+          </div>
+        </article>
+
+        <article class="mode swing reveal">
+          <span class="m-tag">Ritme 2 · Swing</span>
+          <h3>H4 · Multi-hari</h3>
+          <p class="m-sub">Dijalankan manual dengan zona yang sama. Zona H4 jauh lebih lebar,
+             jadi target lebih besar dan posisi dibiarkan lebih lama.</p>
+          <ul>
+            <li><b>Timeframe:</b> H4 dan D1 untuk arah</li>
+            <li><b>Target:</b> zona lawan berikutnya</li>
+            <li><b>Durasi posisi:</b> beberapa hari</li>
+            <li><b>Eksekusi:</b> manual, dipandu <b>Zone + FDA</b></li>
+            <li><b>Frekuensi:</b> lebih jarang, target lebih besar</li>
+          </ul>
+          <div class="m-foot">
+            <div><span>Konfluensi</span><b>FDA Grade A+</b></div>
+            <div><span>Watch out</span><b>Funding</b></div>
+            <div><span>Batas lot</span><b>Lebih kecil</b></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="tbl-wrap reveal" style="margin-top:20px">
+        <table>
+          <thead>
+            <tr><th>Yang dibandingkan</th><th>Scalping (M15)</th><th>Swing (H4)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Alat utama</td><td class="mint">EA SCALP_TOOLS v3 CRYPTO</td><td class="gold">Zone DBD/RBR + FDA Base</td></tr>
+            <tr><td>Siapa yang entry</td><td>Otomatis</td><td>Manual, saat harga masuk zona</td></tr>
+            <tr><td>Ukuran target</td><td>5% ATR harian</td><td>Zona lawan berikutnya</td></tr>
+            <tr><td>Lama posisi</td><td>Menit – jam</td><td>Hari</td></tr>
+            <tr><td>Risiko utama</td><td>Spread dan slippage</td><td>Funding dan gap akhir pekan</td></tr>
+            <tr><td>Cocok untuk</td><td>Yang bisa pantau chart harian</td><td>Yang tidak bisa pantau terus</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p style="color:#7d8798;font-size:12.5px;margin:14px 0 0;max-width:760px">
+        Catatan jujur: EA mengeksekusi ritme scalping. Untuk swing, zona dan konfluensi yang sama
+        dipakai sebagai panduan entry manual — bukan robot yang menahan posisi berhari-hari.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== Isi paket ===== -->
+  <section class="sec" id="paket">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">Isi paket</div>
+        <h2>Enam komponen, satu folder</h2>
+        <p>Semua sudah dikompilasi — 0 error, 0 warning. Terpisah dari paket gold dan forex,
+           jadi tidak ada file lama yang tertimpa.</p>
+      </div>
+
+      <div class="pkg-grid">
+        <article class="pkg reveal">
+          <div class="ic">EA</div>
+          <h3>SCALP_TOOLS v3</h3>
+          <div class="ver">build 4.03 · crypto</div>
+          <p>Eksekusi scalping otomatis: layer, trailing, target harian, dan filter berita USD.</p>
+        </article>
+
+        <article class="pkg reveal">
+          <div class="ic">Z</div>
+          <h3>Zone DBD / RBR</h3>
+          <div class="ver">build 2.04 · crypto</div>
+          <p>Menandai zona demand &amp; supply, lengkap dengan label kekuatan dan garis emas
+             saat beririsan dengan FDA.</p>
+        </article>
+
+        <article class="pkg reveal">
+          <div class="ic">F</div>
+          <h3>FDA Base</h3>
+          <div class="ver">build 1.72 · crypto</div>
+          <p>Sumber kotak Grade A+ dari EMA 20/50/100/200 dan struktur candle.</p>
+        </article>
+
+        <article class="pkg gold reveal">
+          <div class="ic">8</div>
+          <h3>Preset siap load</h3>
+          <div class="ver">.set · 8 simbol</div>
+          <p>BTC, ETH, SOL, XRP, DOGE, LTC, BNB, ADA. Satu angka, berlaku untuk semuanya.</p>
+        </article>
+
+        <article class="pkg gold reveal">
+          <div class="ic">16</div>
+          <h3>Materi presentasi</h3>
+          <div class="ver">PDF · 16 slide</div>
+          <p>Alur lengkap dari masalah, solusi, pemasangan, sampai batas aman.</p>
+        </article>
+
+        <article class="pkg gold reveal">
+          <div class="ic">8</div>
+          <h3>Panduan presenter</h3>
+          <div class="ver">PDF · 8 halaman</div>
+          <p>Naskah per slide, tanya-jawab, dan lembar angka untuk menjelaskan ke member.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Alur pasang ===== -->
+  <section class="sec" id="alur">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">Cara pasang</div>
+        <h2>Tiga langkah, tanpa compile</h2>
+        <p>Struktur folder di paket sengaja dibuat sama dengan folder MT5,
+           jadi tinggal copy per folder.</p>
+      </div>
+
+      <div class="steps">
+        <article class="step reveal">
+          <span class="n">1</span>
+          <h3>Copy folder</h3>
+          <p>Buka <b>MT5 → File → Open Data Folder</b>, lalu samakan folder:</p>
+          <span class="cmd">Experts → MQL5\Experts</span><br>
+          <span class="cmd">Indicators → MQL5\Indicators</span><br>
+          <span class="cmd">Presets → MQL5\Presets</span>
+        </article>
+
+        <article class="step reveal">
+          <span class="n">2</span>
+          <h3>Pasang di chart</h3>
+          <p>Urutannya <b>FDA → Zone → EA</b>. Di kedua indikator, set:</p>
+          <span class="cmd">InpPipMode = 5</span>
+          <p style="margin-top:10px">Kalau dibiarkan 0, semua zona crypto ditolak dan chart terlihat kosong.</p>
+        </article>
+
+        <article class="step reveal">
+          <span class="n">3</span>
+          <h3>Load preset</h3>
+          <p>Di EA: <b>Inputs → Load → BTCUSD.set</b>. Preset sudah berisi mode pip ATR,
+             batas lot, dan filter berita.</p>
+          <p style="margin-top:10px">Lalu centang <b>Allow Algo Trading</b>.</p>
+        </article>
+      </div>
+
+      <div class="tbl-wrap reveal" style="margin-top:18px">
+        <table>
+          <thead><tr><th>File</th><th>Taruh di</th><th>Fungsi</th></tr></thead>
+          <tbody>
+            <tr><td><b>SCALP_TOOLS_v3_CRYPTO.ex5</b></td><td class="mono">MQL5\Experts</td><td>EA scalping</td></tr>
+            <tr><td><b>Zone_DBD_RBR_CRYPTO.ex5</b></td><td class="mono">MQL5\Indicators</td><td>Zona demand &amp; supply</td></tr>
+            <tr><td><b>FDA_Base_CRYPTO.ex5</b></td><td class="mono">MQL5\Indicators</td><td>Kotak Grade A+</td></tr>
+            <tr><td><b>8 file .set</b></td><td class="mono">MQL5\Presets</td><td>Preset per simbol</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Materi ===== -->
+  <section class="sec" id="materi" style="background:linear-gradient(180deg,transparent,#080c13 30%,#080c13 70%,transparent)">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">Materi</div>
+        <h2>Bukan cuma file, tapi cara menjelaskannya</h2>
+        <p>Dua dokumen ini disiapkan supaya Anda bisa menjalankan sistemnya sekaligus
+           menjelaskannya ke member tanpa menghafal.</p>
+      </div>
+
+      <div class="materi-grid">
+        <article class="doc reveal">
+          <div class="thumb" aria-hidden="true">
+            <div class="t1">VELTERA</div>
+            <div class="t2">Modul<br>Crypto</div>
+            <div class="t3">16 slide</div>
+          </div>
+          <div>
+            <h3>Materi Crypto — 16 slide</h3>
+            <p>Dari kenapa crypto beda, cara kerja skala ATR, pemasangan, sampai
+               checklist demo dua minggu. Ditutup dengan tiga aturan emas.</p>
+            <div class="meta"><span>PDF</span><span>16 halaman</span><span>16:9</span></div>
+          </div>
+        </article>
+
+        <article class="doc reveal">
+          <div class="thumb" aria-hidden="true">
+            <div class="t1">PANDUAN</div>
+            <div class="t2">Presenter<br>Crypto</div>
+            <div class="t3">8 halaman</div>
+          </div>
+          <div>
+            <h3>Panduan Presenter — 8 halaman</h3>
+            <p>Naskah per slide, angka yang harus disebut, 12 tanya-jawab siap pakai,
+               dan lembar urutan demo 12 menit.</p>
+            <div class="meta"><span>PDF</span><span>A4</span><span>Siap cetak</span></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="grid g3" style="margin-top:18px">
+        <div class="card reveal">
+          <h3>Skala ATR, bukan angka tetap</h3>
+          <p><span class="mono">pip = ATR(D1,14) ÷ 800</span> — sehingga area selalu
+             20% ATR harian di simbol apa pun.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Bisa dipakai M5 sampai H1</h3>
+          <p>Acuannya ATR harian, jadi timeframe tidak mengubah ukuran area.
+             Rekomendasi mulai: M15.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Tidak peduli digit broker</h3>
+          <p>Broker 2, 3, atau 5 digit memakai preset yang sama. Nama simbol boleh
+             <span class="mono">#BTCUSD</span>, <span class="mono">BTCUSDm</span>,
+             <span class="mono">BTCUSD.e</span>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Harga ===== -->
+  <!-- EDIT HARGA DI SINI kalau berubah -->
+  <section class="sec" id="harga">
+    <div class="container">
+      <div class="sec-head center">
+        <div class="sec-kicker gold">Harga</div>
+        <h2>Pilih sesuai kebutuhan Anda</h2>
+        <p>Akses paket crypto, terpisah dari lisensi gold. Promo berakhir 31 Desember 2026.</p>
+      </div>
+
+      <div class="price-grid">
+        <article class="tier reveal">
+          <h3>Starter</h3>
+          <p class="t-sub">Untuk mencoba sistemnya dulu</p>
+          <div class="price">Rp 999<small>.000</small></div>
+          <div class="was"><s>Rp 1.499.000</s><em>Hemat 33%</em></div>
+          <ul>
+            <li>EA SCALP_TOOLS v3 CRYPTO</li>
+            <li>Zone DBD/RBR CRYPTO</li>
+            <li>8 preset siap load</li>
+            <li>1 akun MT5</li>
+            <li class="off">FDA Base CRYPTO</li>
+            <li class="off">Materi &amp; panduan presenter</li>
+          </ul>
+          <a class="btn btn-ghost btn-block" href="#daftar" data-paket="Starter">Ambil Starter</a>
+        </article>
+
+        <article class="tier pop reveal">
+          <span class="pop-tag">Paling sering diambil</span>
+          <h3>Pro</h3>
+          <p class="t-sub">Paket lengkap untuk dipakai sendiri</p>
+          <div class="price">Rp 1.399<small>.000</small></div>
+          <div class="was"><s>Rp 2.100.000</s><em>Hemat 33%</em></div>
+          <ul>
+            <li>Semua isi Starter</li>
+            <li>FDA Base CRYPTO</li>
+            <li>Materi 16 slide</li>
+            <li>Panduan presenter 8 halaman</li>
+            <li>Update versi 12 bulan</li>
+            <li>2 akun MT5</li>
+          </ul>
+          <a class="btn btn-primary btn-block" href="#daftar" data-paket="Pro">Ambil Pro</a>
+        </article>
+
+        <article class="tier reveal">
+          <h3>Lifetime</h3>
+          <p class="t-sub">Untuk yang serius dan mengajar</p>
+          <div class="price">Rp 3.000<small>.000</small></div>
+          <div class="was"><s>Rp 4.500.000</s><em>Hemat 33%</em></div>
+          <ul>
+            <li>Semua isi Pro</li>
+            <li>Update seumur hidup</li>
+            <li>3 akun MT5</li>
+            <li>Sesi setup 1-on-1</li>
+            <li>Grup privat member</li>
+            <li>Izin pakai materi untuk kelas</li>
+          </ul>
+          <a class="btn btn-gold btn-block" href="#daftar" data-paket="Lifetime">Ambil Lifetime</a>
+        </article>
+      </div>
+
+      <div class="pay-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>
+        <span>Pembayaran via transfer bank atau QRIS. Detail rekening dikirim admin setelah konfirmasi paket.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="sec" id="faq">
+    <div class="container">
+      <div class="sec-head center">
+        <div class="sec-kicker">FAQ</div>
+        <h2>Pertanyaan yang sering muncul</h2>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>Apakah ini robot yang jalan sendiri?</summary>
+          <p>EA-nya otomatis untuk ritme scalping, tapi tetap semi-manual: Anda memilih simbol,
+             memasangnya di chart, dan bisa mematikan kapan saja. Untuk swing, entry dilakukan
+             manual dengan panduan zona.</p>
+        </details>
+
+        <details>
+          <summary>Kenapa chart saya kosong, tidak ada zona?</summary>
+          <p>Hampir selalu karena <b>InpPipMode masih 0</b> di indikator. Set ke 5 di Zone
+             dan FDA. Kalau dibiarkan 0, filter 200 pip memakai skala lama dan semua zona
+             crypto ditolak.</p>
+        </details>
+
+        <details>
+          <summary>Berapa modal minimal?</summary>
+          <p>Lihat tabel lot: dengan MaxLot 0,05 dan leverage 1:10, satu posisi butuh margin
+             sekitar $450. Kalau leverage 1:100, sekitar $45. Sisakan buffer minimal 3–4 kali
+             dari angka itu.</p>
+        </details>
+
+        <details>
+          <summary>Bolehkah batas lot dinaikkan?</summary>
+          <p>Boleh, setelah menghitung margin di Specification simbol. Urutannya: hitung dulu,
+             baru naikkan. Kalau order ditolak "no money", turunkan lot — jangan tambah modal
+             untuk menutupinya.</p>
+        </details>
+
+        <details>
+          <summary>Bisa dipakai di broker mana saja?</summary>
+          <p>Selama broker menyediakan simbol crypto dengan akhiran USD. Nama simbol boleh
+             berbeda — <span class="mono">#BTCUSD</span>, <span class="mono">BTCUSDm</span>,
+             <span class="mono">BTCUSD.e</span> — isi preset tidak bergantung nama.</p>
+        </details>
+
+        <details>
+          <summary>Timeframe terbaik untuk mulai?</summary>
+          <p>M15 untuk scalping. M5 lebih banyak sinyal tapi lebih sering kena spread.
+             Untuk swing, gunakan H4 dan D1 sebagai acuan arah.</p>
+        </details>
+
+        <details>
+          <summary>Perlu VPS?</summary>
+          <p>Disarankan, karena crypto buka 24 jam. Tanpa VPS, PC harus menyala terus.
+             Untuk uji demo, PC pribadi sudah cukup.</p>
+        </details>
+
+        <details>
+          <summary>Apakah ada garansi profit?</summary>
+          <p>Tidak. Yang dijamin adalah sistemnya punya aturan jelas dan risiko terukur.
+             Semua angka di halaman ini adalah batas, bukan target hasil.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="sec" id="daftar">
+    <div class="container">
+      <div class="cta-band">
+        <div class="cta-grid">
+          <div>
+            <div class="sec-kicker">Mulai dari sini</div>
+            <h2>Satu simbol, dua minggu demo</h2>
+            <p>Isi form singkat ini dan tim kami akan mengirim paket, panduan pemasangan,
+               serta preset sesuai simbol yang Anda pakai.</p>
+            <ul class="cta-points">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>File dikirim dalam arsip terkunci</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Dibantu sampai indikator muncul di chart</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Preset disesuaikan dengan broker Anda</li>
+            </ul>
+
+            <div class="cta-mini">
+              <div><b>Isi paket</b><span>EA + 2 indikator + 8 preset + 2 dokumen materi</span></div>
+              <div><b>Yang dikirim</b><span>Arsip terkunci, password, dan panduan pemasangan</span></div>
+              <div><b>Waktu kirim</b><span>Jam kerja, maksimal 1×24 jam setelah konfirmasi</span></div>
+            </div>
+          </div>
+
+          <form id="leadForm" novalidate>
+            <div class="fld">
+              <label for="nama">Nama</label>
+              <input type="text" id="nama" name="nama" placeholder="Nama Anda" required minlength="2" autocomplete="name">
+            </div>
+            <div class="fld">
+              <div class="row2">
+                <div>
+                  <label for="wa">WhatsApp</label>
+                  <input type="tel" id="wa" name="wa" placeholder="08xxxxxxxxxx" required inputmode="tel" autocomplete="tel">
+                </div>
+                <div>
+                  <label for="paket">Paket</label>
+                  <select id="paket" name="paket">
+                    <option>Starter</option>
+                    <option selected>Pro</option>
+                    <option>Lifetime</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="fld">
+              <label for="broker">Broker &amp; simbol</label>
+              <input type="text" id="broker" name="broker" placeholder="Misal: HFM, #BTCUSD">
+            </div>
+            <div class="fld">
+              <label for="catatan">Catatan</label>
+              <textarea id="catatan" name="catatan" placeholder="Misal: modal $1.000, leverage 1:100, mau dibantu setup."></textarea>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit">
+              Kirim lewat WhatsApp
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </button>
+            <p class="form-note">Form akan membuka WhatsApp dengan pesan yang sudah terisi.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#home" class="logo">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 5-7 4 4"/></svg>
+          </span>
+          <span>Veltera Scalp Tools <small>Scalping &amp; Swing • Crypto</small></span>
+        </a>
+        <p>EA dan indikator MetaTrader 5 untuk scalping M15 dan swing H4 pada pasangan crypto USD.</p>
+      </div>
+
+      <div class="foot-col">
+        <h4>Navigasi</h4>
+        <a href="#ritme">Dua Ritme</a>
+        <a href="#paket">Isi Paket</a>
+        <a href="#alur">Cara Pasang</a>
+        <a href="#harga">Harga</a>
+      </div>
+
+      <div class="foot-col">
+        <h4>Bantuan</h4>
+        <a href="#faq">FAQ</a>
+        <a href="#materi">Materi</a>
+        <a href="#daftar">Hubungi Admin</a>
+      </div>
+
+      <div class="foot-col">
+        <h4>Kontak</h4>
+        <a href="https://wa.me/6285189117408" target="_blank" rel="noopener">WhatsApp Admin</a>
+        <a href="mailto:vipotcontrol@gmail.com">vipotcontrol@gmail.com</a>
+      </div>
+    </div>
+
+    <div class="risk">
+      <b>Peringatan risiko.</b> Trading crypto memiliki risiko tinggi, termasuk kehilangan seluruh modal.
+      Kinerja masa lalu tidak menjamin hasil di masa depan. Materi dan alat di halaman ini adalah
+      bantuan keputusan, bukan ajakan membeli atau jaminan keuntungan. Uji di akun demo sebelum
+      menggunakan uang sungguhan.
+    </div>
+
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> Veltera Scalp Tools. Semua hak dilindungi.</span>
+      <span>Bukan nasihat keuangan.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="btn btn-primary" href="#harga">Lihat Paket Crypto</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Navbar ---------- */
+  var nav = document.getElementById('nav');
+  var burger = document.getElementById('navBurger');
+  var links = document.getElementById('navLinks');
+
+  function onScroll(){
+    if (window.scrollY > 8) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  links.addEventListener('click', function(e){
+    if (e.target.closest('a')) {
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* ---------- Countdown promo ---------- */
+  var clock = document.getElementById('clock');
+  var end = new Date(Date.UTC(2026, 11, 31, 16, 59, 59)); // 23:59:59 WIB
+
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+
+  function tick(){
+    var diff = end - new Date();
+    if (diff <= 0) { clock.textContent = 'berakhir'; return; }
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor(diff % 86400000 / 3600000);
+    var m = Math.floor(diff % 3600000 / 60000);
+    var s = Math.floor(diff % 60000 / 1000);
+    clock.textContent = d + ' hari ' + pad(h) + ':' + pad(m) + ':' + pad(s);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ---------- Reveal ---------- */
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) {
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:.12});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---------- Tahun ---------- */
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ---------- Form -> WhatsApp ---------- */
+  var ADMIN = '6285189117408';
+  var form = document.getElementById('leadForm');
+  var paketSelect = document.getElementById('paket');
+
+  // tombol harga -> pilih paket otomatis
+  document.querySelectorAll('[data-paket]').forEach(function(a){
+    a.addEventListener('click', function(){
+      paketSelect.value = a.getAttribute('data-paket');
+    });
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var nama = document.getElementById('nama').value.trim();
+    var wa = document.getElementById('wa').value.trim();
+
+    if (nama.length < 2) { alert('Nama minimal 2 karakter.'); return; }
+    if (wa.length < 9) { alert('Nomor WhatsApp belum lengkap.'); return; }
+
+    var lines = [
+      'Halo admin Veltera Scalp Tools Crypto,',
+      '',
+      'Saya ingin paket *' + paketSelect.value + '*.',
+      'Nama: ' + nama,
+      ' WhatsApp: ' + wa
+    ];
+    var broker = document.getElementById('broker').value.trim();
+    var note = document.getElementById('catatan').value.trim();
+    if (broker) lines.push('Broker/simbol: ' + broker);
+    if (note) lines.push('Catatan: ' + note);
+
+    window.open('https://wa.me/' + ADMIN + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+  });
+})();
+</script>
+
+</body>
+</html>

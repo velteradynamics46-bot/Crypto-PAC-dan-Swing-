@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://veltera-crypto.vercel.app/sitemap.xml
